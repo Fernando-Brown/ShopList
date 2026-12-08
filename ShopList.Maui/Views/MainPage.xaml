@@ -27,6 +27,14 @@
                         <Grid
                             ColumnDefinitions="3*,*,Auto">
 
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Path=BindingContext.ShowItemDetailFormCommand,
+                                    Source={RelativeSource Mode=FindAncestor,
+                                    AncestorType={x:Type CollectionView}}}"
+                                    CommandParameter="{Binding}"/>
+                            </Grid.GestureRecognizers>
+
                             <Label
                                 Grid.Column="0"
                                 Text="{Binding Nombre}"

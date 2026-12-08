@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:ShopList.Maui.ViewModels"
+             x:Class="ShopList.Maui.Views.ItemDetailPage"
+             Title="Información del artículo">
+    
+    <ContentPage.BindingContext>
+        <viewmodels:ItemDetailViewModel/>
+    </ContentPage.BindingContext>
+    
+    <Grid
+        Padding="16">
+
+        <VerticalStackLayout
+            Spacing="6">
+            <Label
+                Text="Id:"/>
+            <Label
+                Text="{Binding Path=Item.Id}"
+                BackgroundColor="WhiteSmoke"
+                TextColor="DarkBlue"
+                FontAttributes="Bold"
+                Padding="4,6"/>
+            <Label
+                Text="Nombre:"/>
+            <Label
+                Text="{Binding Path=Item.Nombre}"
+                BackgroundColor="WhiteSmoke"
+                TextColor="DarkBlue"
+                FontAttributes="Bold"
+                Padding="4,6"/>
+            <Label
+                Text="Cantidad:"/>
+            <Label
+                Text="{Binding Path=Item.Cantidad}"
+                BackgroundColor="WhiteSmoke"
+                TextColor="DarkBlue"
+                FontAttributes="Bold"
+                Padding="4,6"/>
+
+            <HorizontalStackLayout>
+                <CheckBox
+                    IsChecked="{Binding Path=Item.Comprado}"
+                    IsEnabled="False"/>
+                <Label
+                    Text="Comprado"
+                    VerticalOptions="Center"
+                    TextColor="DarkBlue"
+                    FontAttributes="Bold"/>
+            </HorizontalStackLayout>
+            
+        </VerticalStackLayout>
+        
+    </Grid>
+    
+</ContentPage>  
